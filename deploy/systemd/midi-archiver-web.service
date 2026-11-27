@@ -1,0 +1,27 @@
+[Unit]
+Description=MIDI Archiver local web library
+After=network.target local-fs.target
+RequiresMountsFor=/var/lib/midi-archiver
+
+[Service]
+Type=notify
+User=midi-archiver
+Group=midi-archiver
+ExecStart=/opt/midi-archiver/venv/bin/midi-archiver-web --config /etc/midi-archiver/config.toml
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/var/lib/midi-archiver
+ReadWritePaths=/var/lib/midi-archiver/catalog /var/lib/midi-archiver/exports/audio /var/lib/midi-archiver/status
+RestrictSUIDSGID=true
+TasksMax=64
+MemoryMax=512M
+LimitNOFILE=256
+
+[Install]
+WantedBy=multi-user.target

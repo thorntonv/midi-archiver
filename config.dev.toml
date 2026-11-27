@@ -1,0 +1,22 @@
+[storage]
+root = ".dev-data"
+sync_interval_ms = 100
+segment_seconds = 900
+minimum_free_bytes = 1048576
+reserve_bytes = 0
+
+[sessions]
+inactivity_seconds = 2
+
+[web]
+bind = "127.0.0.1"
+port = 8765
+# Empty disables authentication for local development only.
+auth_password_file = ""
+
+[preview]
+fluidsynth = "fluidsynth"
+soundfont = "piano.sf2"
+
+[backup]
+remote = ""

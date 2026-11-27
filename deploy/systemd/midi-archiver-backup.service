@@ -1,0 +1,23 @@
+[Unit]
+Description=MIDI Archiver encrypted Backblaze B2 backup
+After=network-online.target local-fs.target
+Wants=network-online.target
+RequiresMountsFor=/var/lib/midi-archiver
+
+[Service]
+Type=oneshot
+User=midi-archiver
+Group=midi-archiver
+ExecStart=/opt/midi-archiver/venv/bin/midi-archiver-backup --config /etc/midi-archiver/config.toml
+UMask=0077
+Nice=15
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/var/lib/midi-archiver/journal /var/lib/midi-archiver/exports
+ReadWritePaths=/var/lib/midi-archiver/snapshots /var/lib/midi-archiver/status
+LoadCredential=rclone_config_pass:/etc/midi-archiver/rclone-config-pass
+Environment=RCLONE_PASSWORD_COMMAND=/usr/local/libexec/midi-archiver-rclone-password
+RuntimeMaxSec=20min

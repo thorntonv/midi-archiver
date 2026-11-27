@@ -1,0 +1,13 @@
+[Unit]
+Description=Retry MIDI Archiver B2 backup regularly
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+RandomizedDelaySec=30s
+AccuracySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+

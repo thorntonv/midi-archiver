@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171714">
+    <title>MIDI Archiver</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">ALWAYS LISTENING</p>
+        <h1>MIDI Archiver</h1>
+        <p class="subtitle">Your private improvisation library</p>
+      </div>
+      <div id="health" class="health" aria-live="polite">Checking recorder…</div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Library filters">
+        <button id="allFilter" class="filter active">All recordings</button>
+        <button id="favoriteFilter" class="filter">Favorites</button>
+        <button id="refresh" class="quiet">Refresh</button>
+      </section>
+
+      <section id="empty" class="empty hidden">
+        <div class="empty-mark">♪</div>
+        <h2>No completed recordings yet</h2>
+        <p>The recorder is still listening. Sessions appear after a quiet boundary.</p>
+      </section>
+
+      <section id="sessions" class="sessions" aria-live="polite"></section>
+    </main>
+
+    <template id="sessionTemplate">
+      <article class="session-card">
+        <div class="session-topline">
+          <div>
+            <p class="session-date"></p>
+            <h2 class="session-title"></h2>
+          </div>
+          <button class="favorite" aria-label="Toggle favorite">☆</button>
+        </div>
+        <div class="metrics">
+          <span class="duration"></span>
+          <span class="notes-count"></span>
+          <span class="complete"></span>
+        </div>
+        <audio class="player hidden" controls preload="metadata"></audio>
+        <p class="preview-state"></p>
+        <div class="actions">
+          <button class="play">Prepare playback</button>
+          <a class="download">Download MIDI</a>
+          <button class="edit quiet">Add details</button>
+        </div>
+        <form class="details hidden">
+          <label>Title <input class="title-input" maxlength="200"></label>
+          <label>Notes <textarea class="notes-input" maxlength="5000" rows="3"></textarea></label>
+          <div class="form-actions">
+            <button type="submit">Save</button>
+            <button type="button" class="cancel quiet">Cancel</button>
+          </div>
+        </form>
+      </article>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+

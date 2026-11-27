@@ -1,0 +1,42 @@
+[storage]
+root = "/var/lib/midi-archiver"
+sync_interval_ms = 100
+segment_seconds = 900
+segment_max_bytes = 16777216
+minimum_free_bytes = 1073741824
+reserve_bytes = 134217728
+status_interval_seconds = 30
+
+[devices]
+# Leave include empty to capture every input except the exclusions below.
+include = []
+exclude = ["^Midi Through"]
+scan_interval_seconds = 2.0
+periodic_reopen_seconds = 3600
+reopen_only_after_idle_seconds = 30
+
+[sessions]
+inactivity_seconds = 120
+
+[web]
+bind = "0.0.0.0"
+port = 8080
+auth_username = "midi"
+auth_password_file = "/etc/midi-archiver/web-password"
+maximum_connections = 32
+maximum_connections_per_client = 4
+request_timeout_seconds = 15
+
+[preview]
+fluidsynth = "/usr/bin/fluidsynth"
+soundfont = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
+sample_rate = 44100
+maximum_session_seconds = 3600
+maximum_cache_bytes = 2147483648
+
+[backup]
+rclone = "/usr/bin/rclone"
+# This is an rclone crypt remote layered over a private B2 bucket.
+remote = ""
+timeout_seconds = 900
+local_snapshot_count = 7
